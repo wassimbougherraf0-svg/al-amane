@@ -55,29 +55,20 @@
 </head>
 <body class="font-sans antialiased">
 
-  <!-- شريط المعاينة التجريبية (يُحذف عند التسليم النهائي) -->
+  <!-- شريط معاينة محايد (يُحذف عند الاعتماد النهائي) -->
   <div class="bg-amber-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold sticky top-0 z-50 shadow">
-    <i class="fa-solid fa-flask ml-1"></i>
-    نسخة معاينة تفاعلية أولية (V1) — خاصة بمناقشة مذكرة القرار 1275 | إعداد: Power Boss
+    <i class="fa-solid fa-eye ml-1"></i>
+    نسخة معاينة تفاعلية أولية (V1) — مخصصة للمراجعة الأكاديمية وملاحظات الإشراف
   </div>
 
   <!-- الشريط العلوي (Navbar) -->
   <header class="bg-white/95 backdrop-blur border-b border-green-100 sticky top-8 sm:top-9 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- الشعار -->
+        <!-- الشعار مقصوص تلقائياً للأيقونة فقط في الشريط العلوي -->
         <a href="#" class="flex items-center gap-3">
-          <img src="logo.png" alt="شعار الأمان" class="h-14 w-auto object-contain"
-               onerror="this.style.display='none'; document.getElementById('svg-logo').classList.remove('hidden');" />
-          
-          <!-- شعار بديل مطابق لعناصر الشعار الأصلي -->
-          <div id="svg-logo" class="hidden w-12 h-12 rounded-xl bg-gradient-to-br from-amane-dark to-amane-green flex items-center justify-center border-2 border-amane-gold shadow-sm">
-            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none">
-              <path d="M32 6C20 14 14 22 14 34V46H50V34C50 22 44 14 32 6Z" stroke="#facc15" stroke-width="2.5"/>
-              <path d="M32 44V18M32 24L26 20M32 30L38 26M32 36L26 32" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M22 40L32 30L44 22M44 22H37M44 22V29" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12 46C18 54 26 56 32 56C38 56 46 54 52 46" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
-            </svg>
+          <div class="w-14 h-14 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0">
+            <img src="logo.jpg" alt="شعار الأمان" class="w-full h-full object-cover object-top scale-110 mix-blend-multiply" />
           </div>
 
           <div>
@@ -110,7 +101,7 @@
   </header>
 
   <!-- 1. الواجهة الرئيسية (Hero Section) -->
-  <section class="relative overflow-hidden py-12 lg:py-20 border-b border-green-100">
+  <section class="relative overflow-hidden py-12 lg:py-16 border-b border-green-100">
     <div class="absolute inset-0 islamic-pattern opacity-40 pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
@@ -166,43 +157,33 @@
           </div>
         </div>
 
-        <!-- بطاقة بصرية معبّرة في الصفحة الأولى (Hero Visual Card) -->
+        <!-- بطاقة بصرية تعرض الشعار الكامل ومراحل المنصة في الصفحة الأولى -->
         <div class="lg:col-span-5">
           <div class="bg-white rounded-3xl p-6 shadow-xl border border-green-100 relative">
-            <div class="bg-gradient-to-br from-amane-dark via-amane-green to-emerald-600 rounded-2xl p-6 text-white relative overflow-hidden">
-              <!-- رسم توضيحي للمنصة والفلاحة المستدامة -->
-              <div class="flex justify-between items-start mb-6">
-                <div>
-                  <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold">النظام المتكامل</span>
-                  <h3 class="text-xl font-extrabold mt-2">من الأرض إلى المستهلك</h3>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 text-2xl">
-                  <i class="fa-solid fa-wheat-awn"></i>
-                </div>
+            
+            <!-- عرض الشعار الكامل بوضوح في الواجهة الرئيسية -->
+            <div class="bg-amane-cream rounded-2xl p-4 mb-4 border border-green-100 flex justify-center items-center">
+              <img src="logo.jpg" alt="شعار منصة الأمان للاستثمار والتطوير الفلاحي" class="h-44 w-auto object-contain mix-blend-multiply" />
+            </div>
+
+            <div class="bg-gradient-to-br from-amane-dark via-amane-green to-emerald-600 rounded-2xl p-5 text-white relative overflow-hidden">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-base font-extrabold">دورة عمل المنصة: من الأرض إلى المستهلك</h3>
+                <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">نظام متكامل</span>
               </div>
 
-              <!-- مخطط الترابط داخل البطاقة -->
-              <div class="space-y-3 text-sm">
-                <div class="bg-white/15 backdrop-blur-sm p-3 rounded-xl flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">1</span>
-                  <div>
-                    <p class="font-bold">توجيه إداري وقانوني مسبق</p>
-                    <p class="text-xs text-green-100">تجهيز ملفك وحقوق التسجيل قبل التنقل للإدارة</p>
-                  </div>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="bg-white/15 backdrop-blur-sm p-2.5 rounded-xl flex items-center gap-3">
+                  <span class="w-7 h-7 shrink-0 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">1</span>
+                  <p class="font-semibold">توجيه إداري وقانوني وتجهيز الملف قبل التنقل</p>
                 </div>
-                <div class="bg-white/15 backdrop-blur-sm p-3 rounded-xl flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">2</span>
-                  <div>
-                    <p class="font-bold">تمويل إسلامي بدون فوائد</p>
-                    <p class="text-xs text-green-100">سَلَم، مرابحة، إجارة، ومشاركة حسب نشاطك</p>
-                  </div>
+                <div class="bg-white/15 backdrop-blur-sm p-2.5 rounded-xl flex items-center gap-3">
+                  <span class="w-7 h-7 shrink-0 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">2</span>
+                  <p class="font-semibold">تمويل إسلامي شرعي (سَلَم، مرابحة، إجارة، مشاركة)</p>
                 </div>
-                <div class="bg-white/15 backdrop-blur-sm p-3 rounded-xl flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">3</span>
-                  <div>
-                    <p class="font-bold">إنتاج عضوي + تسويق مضمون</p>
-                    <p class="text-xs text-green-100">علف الأزولا وتعاقد مباشر مع مصانع العصائر وبلاط</p>
-                  </div>
+                <div class="bg-white/15 backdrop-blur-sm p-2.5 rounded-xl flex items-center gap-3">
+                  <span class="w-7 h-7 shrink-0 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">3</span>
+                  <p class="font-semibold">إنتاج عضوي ذاتي (الأزولا) + تعاقد مباشر مع المصانع</p>
                 </div>
               </div>
             </div>
@@ -311,7 +292,7 @@
             <label class="block text-sm font-extrabold text-gray-800 mb-2">1. اختر نوع النشاط الفلاحي:</label>
             <select id="calc-activity" onchange="updateCalculator()" class="w-full p-3.5 rounded-xl border border-gray-300 bg-gray-50 font-bold text-sm focus:outline-none focus:border-amane-green">
               <option value="citrus">زراعة الحمضيات والأشجار المثمرة (بالهكتار)</option>
-              <option value="poultry">تربية الدجاج العضوي (بعد الطيور / 100 طير)</option>
+              <option value="poultry">تربية الدجاج العضوي (بعدد الطيور / 100 طير)</option>
               <option value="sheep">تربية وتسمين الأغنام (بعدد الرؤوس)</option>
               <option value="greenhouse">زراعة الخضر العضوية المحمية (بعدد البيوت البلاستيكية)</option>
             </select>
@@ -363,9 +344,9 @@
               <div class="flex justify-between items-center bg-emerald-500/20 border border-emerald-400/40 p-4 rounded-2xl">
                 <div>
                   <span class="text-sm font-bold text-emerald-200 block">التوفير السنوي بفضل الإنتاج العضوي:</span>
-                  <span id="res-saving-note" class="text-xs text-green-100">توفير 38% من مصاريف الأسمدة والأعلاف</span>
+                  <span id="res-saving-note" class="text-xs text-green-100">توفير 35% من مصاريف الأسمدة والأعلاف</span>
                 </div>
-                <span id="res-saving" class="text-xl font-extrabold text-emerald-300">+255,000 دج</span>
+                <span id="res-saving" class="text-xl font-extrabold text-emerald-300">+168,000 دج</span>
               </div>
 
               <div class="bg-white/10 p-4 rounded-2xl">
@@ -700,7 +681,6 @@
 
   <!-- JavaScript للتفاعلية الكاملة -->
   <script>
-    // 1. بيانات الدليل الإداري
     const proceduresData = {
       farmer_card: {
         office: "الغرفة الفلاحية للولاية (Chambre d'Agriculture)",
@@ -767,7 +747,7 @@
 
       const list = document.getElementById('doc-checklist');
       list.innerHTML = '';
-      data.docs.forEach((doc, idx) => {
+      data.docs.forEach((doc) => {
         const item = document.createElement('label');
         item.className = "flex items-center gap-3 bg-white p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:border-amane-green transition";
         item.innerHTML = `
@@ -790,7 +770,6 @@
       }
     }
 
-    // 2. حاسبة الجدوى والتكاليف الفلاحية
     const activityRates = {
       citrus: { unit: "هكتار", capexPerUnit: 450000, opexPerUnit: 160000, savingRate: 0.35, mode: "المرابحة للتجهيز والسقي + بيع السَّلَم للمحصول" },
       poultry: { unit: "مجموعة (100 طير)", capexPerUnit: 180000, opexPerUnit: 95000, savingRate: 0.45, mode: "بيع السَّلَم لتمويل دورة التربية + مرابحة لأحواض الأزولا" },
@@ -825,14 +804,12 @@
       document.getElementById('res-finance-mode').textContent = rate.mode;
     }
 
-    // 3. حاسبة توفير الأزولا
     function calcAzolla() {
       const heads = parseInt(document.getElementById('azolla-heads').value) || 0;
-      const monthlySaving = heads * 240; // تقدير 240 دج توفير شهري لكل طير/رأس
+      const monthlySaving = heads * 240;
       document.getElementById('azolla-saving').textContent = monthlySaving.toLocaleString('ar-DZ') + " دج / شهر";
     }
 
-    // 4. النوافذ التفاعلية (Modals)
     function openPortalModal(role) {
       resetModal();
       document.getElementById('modal-title').textContent = `تسجيل الدخول — ${role}`;
@@ -880,7 +857,6 @@
       document.getElementById('modal-success').classList.remove('hidden');
     }
 
-    // التهيئة الأولية عند فتح الصفحة
     window.addEventListener('DOMContentLoaded', () => {
       const firstBtn = document.querySelector('.proc-btn');
       selectProcedure('farmer_card', firstBtn);
