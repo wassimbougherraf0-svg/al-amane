@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الأمان | التمويل الإسلامي والإنتاج الفلاحي العضوي المستدام</title>
+  
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            amane: {
+              dark: '#0f4c28',
+              green: '#15803d',
+              light: '#dcfce7',
+              gold: '#c59b27',
+              goldLight: '#fef3c7',
+              cream: '#fafaf7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #fafaf7; color: #1f2937; }
+    .islamic-pattern {
+      background-image: radial-gradient(#15803d 0.75px, transparent 0.75px), radial-gradient(#c59b27 0.75px, #fafaf7 0.75px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+    .tab-active {
+      background-color: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- شريط المعاينة التجريبية (يُحذف عند التسليم النهائي) -->
+  <div class="bg-amber-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold sticky top-0 z-50 shadow">
+    <i class="fa-solid fa-flask ml-1"></i>
+    نسخة معاينة تفاعلية أولية (V1) — خاصة بمناقشة مذكرة القرار 1275 | إعداد: Power Boss
+  </div>
+
+  <!-- الشريط العلوي (Navbar) -->
+  <header class="bg-white/95 backdrop-blur border-b border-green-100 sticky top-8 sm:top-9 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- الشعار -->
+        <a href="#" class="flex items-center gap-3">
+          <img src="logo.png" alt="شعار الأمان" class="h-14 w-auto object-contain"
+               onerror="this.style.display='none'; document.getElementById('svg-logo').classList.remove('hidden');" />
+          
+          <!-- شعار بديل مطابق لعناصر الشعار الأصلي -->
+          <div id="svg-logo" class="hidden w-12 h-12 rounded-xl bg-gradient-to-br from-amane-dark to-amane-green flex items-center justify-center border-2 border-amane-gold shadow-sm">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none">
+              <path d="M32 6C20 14 14 22 14 34V46H50V34C50 22 44 14 32 6Z" stroke="#facc15" stroke-width="2.5"/>
+              <path d="M32 44V18M32 24L26 20M32 30L38 26M32 36L26 32" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M22 40L32 30L44 22M44 22H37M44 22V29" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 46C18 54 26 56 32 56C38 56 46 54 52 46" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl font-extrabold text-amane-dark tracking-tight">الأمان</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amane-goldLight text-amber-800 border border-amber-300">AL AMANE</span>
+            </div>
+            <p class="text-xs text-gray-500 font-medium">للتمويل الإسلامي والإنتاج الفلاحي المستدام</p>
+          </div>
+        </a>
+
+        <!-- روابط التنقل -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-gray-700">
+          <a href="#admin-guide" class="hover:text-amane-green transition">الدليل الإداري</a>
+          <a href="#calculator" class="hover:text-amane-green transition">حاسبة الجدوى</a>
+          <a href="#islamic-finance" class="hover:text-amane-green transition">التمويل الإسلامي</a>
+          <a href="#organic-b2b" class="hover:text-amane-green transition">الأزولا والتعاقدات</a>
+          <a href="#academic-team" class="hover:text-amane-green transition">عن المشروع</a>
+        </nav>
+
+        <!-- زر دخول الفلاح / المستثمر -->
+        <div class="flex items-center gap-2">
+          <button onclick="openPortalModal('فلاح / مستثمر فلاحي')" class="bg-amane-green hover:bg-amane-dark text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-user-check"></i>
+            <span>فضاء الفلاح</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. الواجهة الرئيسية (Hero Section) -->
+  <section class="relative overflow-hidden py-12 lg:py-20 border-b border-green-100">
+    <div class="absolute inset-0 islamic-pattern opacity-40 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- النص الرئيسي -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-100 text-amane-dark text-xs sm:text-sm font-bold border border-green-200">
+            <i class="fa-solid fa-award text-amane-gold"></i>
+            <span>نموذج تطبيقي لمؤسسة ناشئة — القرار الوزاري 1275</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight">
+            منصة رقمية ذكية تربط <span class="text-amane-green">الفلاح الجزائري</span> بالتمويل الإسلامي والإنتاج العضوي المستدام
+          </h1>
+
+          <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+            وداعاً للتنقل العشوائي بين الإدارات وارتفاع تكاليف الأعلاف والأسمدة. توفر لك منصة <strong>«الأمان»</strong> دليلاً إدارياً وقانونياً جاهزاً، دراسة جدوى مالية فورية، ربطاً مباشراً بصيغ التمويل الإسلامي، وعقود تسويق مضمونة مع المؤسسات التحويلية.
+          </p>
+
+          <!-- أزرار الدخول حسب الفئة -->
+          <div class="pt-2">
+            <p class="text-xs font-bold text-gray-500 mb-3">اختر صفتك للدخول وتجربة خدمات المنصة:</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openPortalModal('فلاح / صاحب مستثمرة')" class="bg-amane-dark hover:bg-amane-green text-white font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                <i class="fa-solid fa-seedling text-amber-300"></i>
+                <span>دخول كفلاح</span>
+              </button>
+              <button onclick="openPortalModal('مؤسسة مالية / بنك إسلامي')" class="bg-white hover:bg-amber-50 text-amane-dark border-2 border-amane-gold font-bold px-5 py-3 rounded-xl shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-landmark text-amane-gold"></i>
+                <span>مؤسسة مالية إسلامية</span>
+              </button>
+              <button onclick="openPortalModal('مؤسسة صناعية وتحويلية')" class="bg-white hover:bg-green-50 text-gray-800 border border-gray-300 font-bold px-5 py-3 rounded-xl shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-industry text-amane-green"></i>
+                <span>مؤسسة تحويلية (عصائر / لحوم)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- مؤشرات سريعة -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-200/80">
+            <div>
+              <p class="text-2xl font-extrabold text-amane-green">100%</p>
+              <p class="text-xs text-gray-600 font-semibold">صيغ تمويل شرعية</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-amane-gold">-45%</p>
+              <p class="text-xs text-gray-600 font-semibold">توفير تكلفة الأعلاف والأسمدة</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-amane-dark">ملف واحد</p>
+              <p class="text-xs text-gray-600 font-semibold">إيداع إداري بدون عناء</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة بصرية معبّرة في الصفحة الأولى (Hero Visual Card) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 shadow-xl border border-green-100 relative">
+            <div class="bg-gradient-to-br from-amane-dark via-amane-green to-emerald-600 rounded-2xl p-6 text-white relative overflow-hidden">
+              <!-- رسم توضيحي للمنصة والفلاحة المستدامة -->
+              <div class="flex justify-between items-start mb-6">
+                <div>
+                  <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold">النظام المتكامل</span>
+                  <h3 class="text-xl font-extrabold mt-2">من الأرض إلى المستهلك</h3>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 text-2xl">
+                  <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+              </div>
+
+              <!-- مخطط الترابط داخل البطاقة -->
+              <div class="space-y-3 text-sm">
+                <div class="bg-white/15 backdrop-blur-sm p-3 rounded-xl flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">1</span>
+                  <div>
+                    <p class="font-bold">توجيه إداري وقانوني مسبق</p>
+                    <p class="text-xs text-green-100">تجهيز ملفك وحقوق التسجيل قبل التنقل للإدارة</p>
+                  </div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-sm p-3 rounded-xl flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">2</span>
+                  <div>
+                    <p class="font-bold">تمويل إسلامي بدون فوائد</p>
+                    <p class="text-xs text-green-100">سَلَم، مرابحة، إجارة، ومشاركة حسب نشاطك</p>
+                  </div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-sm p-3 rounded-xl flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-amber-400 text-amane-dark font-bold flex items-center justify-center">3</span>
+                  <div>
+                    <p class="font-bold">إنتاج عضوي + تسويق مضمون</p>
+                    <p class="text-xs text-green-100">علف الأزولا وتعاقد مباشر مع مصانع العصائر وبلاط</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- شريط إشعار القوانين المستجدة -->
+            <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center gap-3">
+              <i class="fa-solid fa-bell text-amber-600 text-lg"></i>
+              <div class="text-xs">
+                <span class="font-bold text-amber-900">مستجدات القوانين الفلاحية 2026:</span>
+                <span class="text-amber-800">تحديث شروط الاستفادة من دعم السقي المقتصد وتسهيلات التمويل الفلاحي الإسلامي.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. الدليل الإداري والقانوني التفاعلي -->
+  <section id="admin-guide" class="py-16 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-amane-gold font-bold text-sm">همزة وصل بين الفلاح والإدارة</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">الدليل الإداري والقانوني الذكي للفلاح</h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-2">
+          اختر الإجراء الإداري الذي تريده، وستجد الوثائق المطلوبة، الإدارة المعنية، وحقوق التسجيل المالية بالضبط حتى تتوجه للإدارة مرة واحدة بملف كامل ومنظم.
+        </p>
+      </div>
+
+      <!-- أزرار اختيار الإجراء -->
+      <div class="flex flex-wrap justify-center gap-3 mb-8" id="procedure-tabs">
+        <button onclick="selectProcedure('farmer_card', this)" class="proc-btn tab-active px-5 py-2.5 rounded-xl font-bold text-sm border border-gray-200 transition">
+          <i class="fa-solid fa-id-card ml-1"></i> استخراج بطاقة الفلاح
+        </button>
+        <button onclick="selectProcedure('concession', this)" class="proc-btn bg-gray-50 hover:bg-green-50 text-gray-700 px-5 py-2.5 rounded-xl font-bold text-sm border border-gray-200 transition">
+          <i class="fa-solid fa-map-location-dot ml-1"></i> ملف الامتياز الفلاحي
+        </button>
+        <button onclick="selectProcedure('well_permit', this)" class="proc-btn bg-gray-50 hover:bg-green-50 text-gray-700 px-5 py-2.5 rounded-xl font-bold text-sm border border-gray-200 transition">
+          <i class="fa-solid fa-faucet-drip ml-1"></i> رخصة حفر بئر فلاحي
+        </button>
+        <button onclick="selectProcedure('islamic_loan', this)" class="proc-btn bg-gray-50 hover:bg-green-50 text-gray-700 px-5 py-2.5 rounded-xl font-bold text-sm border border-gray-200 transition">
+          <i class="fa-solid fa-file-invoice-dollar ml-1"></i> ملف التمويل الإسلامي
+        </button>
+      </div>
+
+      <!-- بطاقة عرض تفاصيل الإجراء وقائمة التحقق -->
+      <div class="bg-amane-cream rounded-3xl p-6 sm:p-8 border border-green-200 shadow-sm max-w-4xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-6 pb-6 border-b border-gray-200">
+          <div class="bg-white p-4 rounded-2xl border border-gray-100">
+            <p class="text-xs text-gray-500 font-bold">الإدارة المعنية بالإيداع</p>
+            <p id="proc-office" class="text-sm font-extrabold text-amane-dark mt-1">الغرفة الفلاحية للولاية (Chambre d'Agriculture)</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-100">
+            <p class="text-xs text-gray-500 font-bold">حقوق التسجيل والرسوم المالية</p>
+            <p id="proc-fees" class="text-sm font-extrabold text-amane-gold mt-1">1,000 دج (حقوق الانخراط والبطاقة السنوية)</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-gray-100">
+            <p class="text-xs text-gray-500 font-bold">المدة التقديرية للمعالجة</p>
+            <p id="proc-time" class="text-sm font-extrabold text-gray-800 mt-1">من 7 إلى 15 يوماً عند اكتمال الملف</p>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-extrabold text-gray-900 text-base">
+              <i class="fa-solid fa-list-check text-amane-green ml-1"></i>
+              أشّر على الوثائق التي جهزتها (قائمة تحقق تفاعلية):
+            </h3>
+            <span id="doc-progress-text" class="text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-amane-dark">0 / 5 جاهزة</span>
+          </div>
+
+          <div id="doc-checklist" class="space-y-2.5">
+            <!-- تُملأ ديناميكياً عبر JS -->
+          </div>
+
+          <div id="ready-banner" class="hidden mt-5 bg-green-600 text-white p-4 rounded-2xl flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-circle-check text-2xl"></i>
+              <div>
+                <p class="font-bold text-sm">ملفك مكتمل 100%!</p>
+                <p class="text-xs text-green-100">يمكنك التوجه إلى الإدارة المعنية مرة واحدة لإيداع الملف دون أي نقص.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. حاسبة الجدوى والتكاليف الفلاحية -->
+  <section id="calculator" class="py-16 bg-amane-cream border-b border-green-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-amane-green font-bold text-sm">التخطيط الاستثماري قبل الانطلاق</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">حاسبة الجدوى وتقدير تكاليف المشروع الفلاحي</h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-2">
+          اعرف مسبقاً كم سيكلفك مشروعك من الجانب التقني والمالي، وكم ستوفّر عند اعتماد الأسمدة الطبيعية وإنتاج أعلاف الأزولا ذاتياً.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
+        <!-- مدخلات الفلاح -->
+        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-gray-200 space-y-6">
+          <div>
+            <label class="block text-sm font-extrabold text-gray-800 mb-2">1. اختر نوع النشاط الفلاحي:</label>
+            <select id="calc-activity" onchange="updateCalculator()" class="w-full p-3.5 rounded-xl border border-gray-300 bg-gray-50 font-bold text-sm focus:outline-none focus:border-amane-green">
+              <option value="citrus">زراعة الحمضيات والأشجار المثمرة (بالهكتار)</option>
+              <option value="poultry">تربية الدجاج العضوي (بعد الطيور / 100 طير)</option>
+              <option value="sheep">تربية وتسمين الأغنام (بعدد الرؤوس)</option>
+              <option value="greenhouse">زراعة الخضر العضوية المحمية (بعدد البيوت البلاستيكية)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label id="calc-unit-label" class="text-sm font-extrabold text-gray-800">2. المساحة بالهكتار:</label>
+              <span id="calc-qty-display" class="px-3 py-1 rounded-lg bg-green-100 text-amane-dark font-extrabold text-sm">3 هكتار</span>
+            </div>
+            <input type="range" id="calc-qty" min="1" max="20" value="3" oninput="updateCalculator()" class="w-full accent-amane-green cursor-pointer" />
+            <div class="flex justify-between text-xs text-gray-400 mt-1">
+              <span>1</span>
+              <span>10</span>
+              <span>20</span>
+            </div>
+          </div>
+
+          <div class="bg-green-50/80 p-4 rounded-2xl border border-green-200">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="calc-organic" checked onchange="updateCalculator()" class="mt-1 w-5 h-5 accent-amane-green rounded" />
+              <div>
+                <p class="font-extrabold text-sm text-amane-dark">تفعيل نظام الإنتاج العضوي والاكتفاء الذاتي</p>
+                <p class="text-xs text-gray-600 mt-0.5">استبدال الأسمدة الكيميائية بأسمدة طبيعية 100% واستخدام أعلاف الأزولا المنتجة ذاتياً لتقليص التكاليف.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- مخرجات الدراسة المالية -->
+        <div class="lg:col-span-6 bg-gradient-to-br from-amane-dark to-emerald-900 text-white p-6 sm:p-8 rounded-3xl shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-6">
+              <h3 class="font-extrabold text-lg">التقدير المالي والتقني الأولي</h3>
+              <span class="text-xs bg-amber-400 text-amane-dark font-extrabold px-3 py-1 rounded-full">دراسة فورية</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex justify-between items-center bg-white/10 p-4 rounded-2xl">
+                <span class="text-sm text-green-100">التكلفة الاستثمارية التأسيسية:</span>
+                <span id="res-capex" class="text-xl font-extrabold text-white">1,350,000 دج</span>
+              </div>
+
+              <div class="flex justify-between items-center bg-white/10 p-4 rounded-2xl">
+                <span class="text-sm text-green-100">التكاليف التشغيلية للدورة:</span>
+                <span id="res-opex" class="text-xl font-extrabold text-amber-300">420,000 دج</span>
+              </div>
+
+              <div class="flex justify-between items-center bg-emerald-500/20 border border-emerald-400/40 p-4 rounded-2xl">
+                <div>
+                  <span class="text-sm font-bold text-emerald-200 block">التوفير السنوي بفضل الإنتاج العضوي:</span>
+                  <span id="res-saving-note" class="text-xs text-green-100">توفير 38% من مصاريف الأسمدة والأعلاف</span>
+                </div>
+                <span id="res-saving" class="text-xl font-extrabold text-emerald-300">+255,000 دج</span>
+              </div>
+
+              <div class="bg-white/10 p-4 rounded-2xl">
+                <p class="text-xs text-amber-300 font-bold">صيغة التمويل الإسلامي الأنسب لمشروعك:</p>
+                <p id="res-finance-mode" class="text-sm font-extrabold mt-1">المرابحة للتجهيز + بيع السَّلَم لتمويل دورة الإنتاج</p>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="requestFeasibilityStudy()" class="mt-6 w-full bg-amber-400 hover:bg-amber-300 text-amane-dark font-extrabold py-3.5 rounded-xl shadow transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>اعتماد هذه الدراسة لطلب التمويل الإسلامي</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. فضاء التمويل الإسلامي -->
+  <section id="islamic-finance" class="py-16 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amane-gold font-bold text-sm">تمويل متوافق مع الضوابط الشرعية</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">صيغ التمويل الإسلامي الموجهة للقطاع الفلاحي</h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-2">
+          نربط الفلاحين وأصحاب المشاريع مباشرة مع البنوك والنوافذ الإسلامية وفق طبيعة كل نشاط فلاحي دون فوائد ربوية.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- السلم -->
+        <div class="bg-amane-cream rounded-3xl p-6 border border-green-200 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-green-100 text-amane-dark flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900">صيغة بيع السَّلَم</h3>
+            <p class="text-xs font-bold text-amane-green mt-1">الأنسب لتمويل الموسم الزراعي والسيولة</p>
+            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+              يحصل الفلاح على رأس المال النقدي مسبقاً لتغطية مصاريف البذور، الأسمدة الطبيعية، واليد العاملة، مقابل تسليم كمية محددة من المحصول العضوي عند الحصاد.
+            </p>
+          </div>
+          <button onclick="openFinanceModal('صيغة بيع السَّلَم')" class="mt-6 w-full py-2.5 rounded-xl bg-amane-green hover:bg-amane-dark text-white text-sm font-bold transition">
+            طلب تمويل بصيغة السَّلَم
+          </button>
+        </div>
+
+        <!-- المرابحة -->
+        <div class="bg-amane-cream rounded-3xl p-6 border border-green-200 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-tractor"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900">المرابحة للآمر بالشراء</h3>
+            <p class="text-xs font-bold text-amber-700 mt-1">الأنسب لاقتناء العتاد وأحواض الأزولا</p>
+            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+              تشتري المؤسسة المالية الإسلامية المعدات الفلاحية، أنظمة السقي بالتقطير، أو تجهيزات إنتاج الأعلاف وتبيعها للفلاح بهامش ربح معلوم ومقسط.
+            </p>
+          </div>
+          <button onclick="openFinanceModal('المرابحة للآمر بالشراء')" class="mt-6 w-full py-2.5 rounded-xl bg-amane-green hover:bg-amane-dark text-white text-sm font-bold transition">
+            طلب تمويل بالمرابحة
+          </button>
+        </div>
+
+        <!-- الإجارة -->
+        <div class="bg-amane-cream rounded-3xl p-6 border border-green-200 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-green-100 text-amane-dark flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-warehouse"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900">الإجارة المنتهية بالتمليك</h3>
+            <p class="text-xs font-bold text-amane-green mt-1">الأنسب للمستثمرات والبيوت البلاستيكية</p>
+            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+              تمكين الفلاح من استغلال التجهيزات الكبرى، غرف التبريد، أو البيوت المحمية مقابل أقساط إيجارية تنتهي بانتقال الملكية إليه في نهاية المدة.
+            </p>
+          </div>
+          <button onclick="openFinanceModal('الإجارة المنتهية بالتمليك')" class="mt-6 w-full py-2.5 rounded-xl bg-amane-green hover:bg-amane-dark text-white text-sm font-bold transition">
+            طلب تمويل بالإجارة
+          </button>
+        </div>
+
+        <!-- المشاركة -->
+        <div class="bg-amane-cream rounded-3xl p-6 border border-green-200 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900">المشاركة والمزارعة</h3>
+            <p class="text-xs font-bold text-amber-700 mt-1">الأنسب لتوسيع المشاريع الفلاحية القائمة</p>
+            <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+              شراكة حقيقية بين الفلاح (بأرضه وخبرته) والمؤسسة المالية (برأس المال)، مع تقاسم الأرباح وفق نسب متفق عليها مسبقاً.
+            </p>
+          </div>
+          <button onclick="openFinanceModal('المشاركة والمزارعة')" class="mt-6 w-full py-2.5 rounded-xl bg-amane-green hover:bg-amane-dark text-white text-sm font-bold transition">
+            طلب تمويل بالمشاركة
+          </button>
+        </div>
+
+        <!-- المضاربة -->
+        <div class="bg-amane-cream rounded-3xl p-6 border border-green-200 hover:shadow-md transition flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row gap-6 items-start">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-green-100 text-amane-dark flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-gray-900">المضاربة الفلاحية المقيدة</h3>
+              <p class="text-xs font-bold text-amane-green mt-1">دعم الشباب حاملي المشاريع الفلاحية المبتكرة</p>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                تقدم المؤسسة المالية التمويل الكامل للمشروع الفلاحي العضوي (مثل وحدات إنتاج الأزولا والأسمدة الحيوية)، بينما يقدم الفلاح أو المهندس الفلاحي الجهد والإدارة، وتوزع الأرباح المحققة حسب الاتفاق الشرعي.
+              </p>
+            </div>
+          </div>
+          <button onclick="openFinanceModal('المضاربة الفلاحية')" class="mt-6 w-full sm:w-auto sm:self-end px-8 py-2.5 rounded-xl bg-amane-dark hover:bg-amane-green text-white text-sm font-bold transition">
+            طلب ربط بصيغة المضاربة
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. الفلاحة العضوية، تجربة الأزولا، وسوق التعاقدات مع المؤسسات التحويلية -->
+  <section id="organic-b2b" class="py-16 bg-gradient-to-b from-green-50/70 to-amane-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amane-green font-bold text-sm">الاكتفاء الذاتي والأمن الغذائي</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">الإنتاج العضوي، أعلاف الأزولا، والتعاقد مع المؤسسات الصناعية</h2>
+        <p class="text-gray-600 text-sm sm:text-base mt-2">
+          تحويل الفلاح من مستهلك للأعلاف والأسمدة المستوردة إلى منتج ذاتي يحقق وفرة صحية بأسعار في متناول المواطن.
+        </p>
+      </div>
+
+      <!-- بطاقتا الأزولا والأسمدة الطبيعية -->
+      <div class="grid lg:grid-cols-2 gap-8 mb-12">
+        <!-- تجربة الأزولا -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-green-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-11 h-11 rounded-xl bg-green-100 text-amane-green flex items-center justify-center text-xl">
+              <i class="fa-solid fa-leaf"></i>
+            </span>
+            <div>
+              <h3 class="text-lg font-extrabold text-gray-900">نموذج الإنتاج الذاتي لأعلاف الأزولا (Azolla)</h3>
+              <p class="text-xs text-gray-500">تغذية طبيعية للدجاج والأغنام وتقليص فاتورة الأعلاف</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5">
+            تتيح المنصة للفلاحين إرشادات تقنية لإنشاء أحواض مائية بسيطة لإنتاج نبات <strong>الأزولا</strong> الغني بالبروتين ذاتياً، مما يخفض تكاليف تغذية الدواجن والأغنام بنسبة تصل إلى <strong>50%</strong> ويخفف عبء الدعم على الدولة.
+          </p>
+
+          <!-- محاكي توفير الأزولا -->
+          <div class="bg-green-50 p-4 rounded-2xl border border-green-200">
+            <label class="text-xs font-extrabold text-amane-dark block mb-2">جرّب حاسبة التوفير بالأزولا (عدد الدجاج أو رؤوس الأغنام):</label>
+            <div class="flex items-center gap-3">
+              <input type="number" id="azolla-heads" value="200" min="10" max="10000" oninput="calcAzolla()" class="w-32 p-2 rounded-xl border border-green-300 font-bold text-center text-sm bg-white" />
+              <div class="text-xs sm:text-sm">
+                <span class="text-gray-600">التوفير الشهري التقديري في العلف:</span>
+                <strong id="azolla-saving" class="text-amane-green text-base mr-1">48,000 دج / شهر</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- الأسمدة الطبيعية 100% -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-green-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-seedling"></i>
+            </span>
+            <div>
+              <h3 class="text-lg font-extrabold text-gray-900">التعاقد مع منتجي الأسمدة الطبيعية 100%</h3>
+              <p class="text-xs text-gray-500">حماية التربة، إراحتها من الكيماويات، وتحسين جودة الثمار</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5">
+            تربط المنصة الفلاحين مباشرة بالشركات الوطنية المنتجة للأسمدة العضوية وتدوير المخلفات الفلاحية بأسعار تفضيلية، مما يمنح الأرض خصوبة مستدامة ويُنتج محاصيل صحية خالية من الرواسب الكيميائية.
+          </p>
+          <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+            <div class="bg-amber-50 p-3 rounded-xl text-amber-900 border border-amber-200">
+              <i class="fa-solid fa-check-circle text-amber-600 ml-1"></i> خصوبة طويلة الأمد للتربة
+            </div>
+            <div class="bg-amber-50 p-3 rounded-xl text-amber-900 border border-amber-200">
+              <i class="fa-solid fa-check-circle text-amber-600 ml-1"></i> منتوج صحي في متناول المستهلك
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- فضاء التعاقدات B2B مع المؤسسات التحويلية -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-green-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-100">
+          <div>
+            <h3 class="text-xl font-extrabold text-gray-900">فضاء التعاقد المباشر مع المؤسسات الإنتاجية والتحويلية</h3>
+            <p class="text-sm text-gray-600 mt-1">عقود توريد مسبقة تضمن تسويق المنتوج الفلاحي العضوي وتوفر مادة أولية صحية للمصانع الوطنية</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-green-100 text-amane-dark">
+            <span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span> عروض تعاقد نشطة
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mt-6">
+          <!-- عقد 1 -->
+          <div class="p-5 rounded-2xl bg-amane-cream border border-gray-200 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-orange-700 bg-orange-100 px-2.5 py-1 rounded-lg">صناعة العصائر والمصبرات</span>
+              <h4 class="font-extrabold text-gray-900 text-base mt-3">توريد الحمضيات والفواكه العضوية</h4>
+              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+                تعاقد مباشر مع مؤسسات إنتاج العصائر الطبيعية والمصبرات لشراء محاصيل البرتقال والليمون المزروعة بأسمدة طبيعية 100%.
+              </p>
+            </div>
+            <button onclick="openContractModal('توريد الحمضيات لمؤسسات العصائر والمصبرات')" class="mt-4 w-full py-2 rounded-xl border-2 border-amane-green text-amane-green hover:bg-amane-green hover:text-white font-bold text-xs transition">
+              تقديم عرض توريد محصول
+            </button>
+          </div>
+
+          <!-- عقد 2 -->
+          <div class="p-5 rounded-2xl bg-amane-cream border border-gray-200 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-red-700 bg-red-100 px-2.5 py-1 rounded-lg">الصناعات الغذائية واللحوم التحويلية</span>
+              <h4 class="font-extrabold text-gray-900 text-base mt-3">توريد الدواجن واللحوم (مؤسسات مثل بلاط)</h4>
+              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+                شراكة مع مؤسسات تحويل اللحوم والأغذية لاستلام الدجاج والأغنام المغذاة على الأعلاف الطبيعية والأزولا بجودة صحية عالية وتكلفة أقل.
+              </p>
+            </div>
+            <button onclick="openContractModal('توريد الدجاج والأغنام لمؤسسات اللحوم التحويلية')" class="mt-4 w-full py-2 rounded-xl border-2 border-amane-green text-amane-green hover:bg-amane-green hover:text-white font-bold text-xs transition">
+              التسجيل في برنامج التوريد
+            </button>
+          </div>
+
+          <!-- عقد 3 -->
+          <div class="p-5 rounded-2xl bg-amane-cream border border-gray-200 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">مدخلات فلاحية مستدامة</span>
+              <h4 class="font-extrabold text-gray-900 text-base mt-3">تزويد المستثمرات بالأسمدة العضوية</h4>
+              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
+                تعاقد جماعي للفلاحين المنخرطين في المنصة للحصول على الأسمدة الطبيعية المعتمدة بأسعار مخفضة مع مرافقة تقنية للتربة.
+              </p>
+            </div>
+            <button onclick="openContractModal('طلب التزود بالأسمدة الطبيعية المعتمدة')" class="mt-4 w-full py-2 rounded-xl border-2 border-amane-green text-amane-green hover:bg-amane-green hover:text-white font-bold text-xs transition">
+              طلب حصة أسمدة طبيعية
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. التذييل الأكاديمي (بيانات الطالبة والمشرفة - القرار 1275) -->
+  <footer id="academic-team" class="bg-amane-dark text-white pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl font-extrabold text-white">منصة الأمان</span>
+            <span class="text-xs bg-amber-400 text-amane-dark font-extrabold px-2.5 py-0.5 rounded-full">AL AMANE</span>
+          </div>
+          <p class="text-sm text-green-100 leading-relaxed">
+            منصة ذكية للتمويل الإسلامي والإنتاج الفلاحي العضوي المستدام — نموذج تطبيقي لمذكرة تخرج ضمن إطار القرار الوزاري 1275 (شهادة - مؤسسة ناشئة).
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm">
+          <h4 class="font-extrabold text-amber-300 mb-3">فريق العمل والإشراف الأكاديمي</h4>
+          <p><i class="fa-solid fa-user-graduate text-amber-300 ml-2"></i><strong>إعداد الطالبة:</strong> جواد نوال</p>
+          <p><i class="fa-solid fa-book-open text-amber-300 ml-2"></i><strong>التخصص:</strong> ماستر 2 مالية وصيرفة إسلامية</p>
+          <p><i class="fa-solid fa-chalkboard-user text-amber-300 ml-2"></i><strong>إشراف الأستاذة:</strong> بارة سهيلة</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <h4 class="font-extrabold text-amber-300 mb-3">التواصل والاستفسار</h4>
+          <p dir="ltr" class="text-right"><i class="fa-solid fa-phone text-amber-300 ml-2"></i>0666 62 45 03</p>
+          <p class="break-all"><i class="fa-solid fa-envelope text-amber-300 ml-2"></i>Djouadnawel9@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-green-200 gap-2">
+        <p>© 2026 منصة الأمان (AL AMANE) — جميع الحقوق محفوظة.</p>
+        <p>نموذج تطبيقي تفاعلي (Prototype) — القرار الوزاري 1275</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة تفاعلية موحدة (Modal) للطلبات والتسجيل التجريبي -->
+  <div id="action-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-green-100 text-amane-green flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-paper-plane"></i>
+      </div>
+
+      <h3 id="modal-title" class="text-xl font-extrabold text-gray-900">تسجيل طلب جديد</h3>
+      <p id="modal-subtitle" class="text-xs text-gray-500 mt-1 mb-5">نموذج محاكاة تفاعلي لإرسال الطلب عبر منصة الأمان</p>
+
+      <form onsubmit="submitDemoForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">الاسم الكامل / اسم المؤسسة:</label>
+          <input type="text" required placeholder="مثال: مستثمرة الأمل الفلاحية" class="w-full p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-amane-green" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">الولاية:</label>
+            <input type="text" required placeholder="مثال: البليدة / سطيف" class="w-full p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-amane-green" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">رقم الهاتف:</label>
+            <input type="tel" required placeholder="06XXXXXXXX" class="w-full p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-amane-green" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">تفاصيل مختصرة عن المشروع أو الطلب:</label>
+          <textarea rows="2" placeholder="مساحة الأرض، نوع النشاط، أو مبلغ التمويل المطلوب..." class="w-full p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-amane-green"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-amane-green hover:bg-amane-dark text-white font-extrabold py-3 rounded-xl shadow transition">
+          إرسال الطلب عبر المنصة
+        </button>
+      </form>
+
+      <!-- رسالة نجاح المحاكاة -->
+      <div id="modal-success" class="hidden text-center py-4 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="font-extrabold text-lg text-gray-900">تم تسجيل طلبك بنجاح!</h4>
+        <p class="text-xs text-gray-600">رقم متابعة الملف الرقمي: <strong id="tracking-code" class="text-amane-dark">AMN-2026-412</strong></p>
+        <p class="text-xs text-gray-500">سيتم ربط ملفك تلقائياً مع الجهة المختصة وإشعارك بالرد.</p>
+        <button onclick="closeModal()" class="mt-2 px-6 py-2 bg-gray-900 text-white rounded-xl text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript للتفاعلية الكاملة -->
+  <script>
+    // 1. بيانات الدليل الإداري
+    const proceduresData = {
+      farmer_card: {
+        office: "الغرفة الفلاحية للولاية (Chambre d'Agriculture)",
+        fees: "1,000 دج (حقوق الانخراط السنوي وإصدار البطاقة)",
+        time: "من 7 إلى 15 يوماً عند إيداع الملف كاملاً",
+        docs: [
+          "طلب خطي موجه إلى رئيس الغرفة الفلاحية للولاية",
+          "نسخة من بطاقة التعريف الوطنية البيومترية",
+          "وثيقة إثبات استغلال الأرض (عقد ملكية، عقد امتياز، أو شهادة حيازة)",
+          "شهادة ميلاد + صورتان شمسيتان",
+          "وصل تسديد حقوق الانخراط (1,000 دج)"
+        ]
+      },
+      concession: {
+        office: "الديوان الوطني للأراضي الفلاحية (ONTA) / مديرية المصالح الفلاحية",
+        fees: "معفى من حقوق التسجيل الأولية (إتاوة سنوية رمزية حسب المنطقة)",
+        time: "من 30 إلى 45 يوماً بعد دراسة اللجنة التقنية",
+        docs: [
+          "استمارة طلب الاستفادة من الامتياز الفلاحي",
+          "بطاقة تقنية للمشروع الفلاحي (نموذج دراسة الجدوى من منصة الأمان)",
+          "نسخة من بطاقة التعريف الوطنية وشهادة الإقامة",
+          "شهادة تثبت المؤهلات الفلاحية أو الالتزام بالمرافقة التقنية",
+          "تصريح شرفي بعدم الاستفادة المسبقة من أراضٍ فلاحية تابعة للدولة"
+        ]
+      },
+      well_permit: {
+        office: "مديرية الموارد المائية للولاية / الوكالة الوطنية للموارد المائية (ANRH)",
+        fees: "2,500 دج (طابع جبائي وملف الدراسة الهيدروجيولوجية)",
+        time: "15 إلى 21 يوماً",
+        docs: [
+          "طلب رخصة حفر بئر أو تنقيب موجه لمديرية الموارد المائية",
+          "نسخة من بطاقة الفلاح + وثيقة حيازة أو ملكية المستثمرة الفلاحية",
+          "مخطط موقعي يحدد إحداثيات البئر المقترح",
+          "التزام باعتماد نظام السقي المقتصد (التقطير / الرش)",
+          "وصل دفع الطابع الجبائي المطلوب"
+        ]
+      },
+      islamic_loan: {
+        office: "شباك الصيرفة الإسلامية بالبنك الفلاحي (BADR) أو البنوك الإسلامية",
+        fees: "0 دج لدراسة الملف الأولي عبر منصة الأمان",
+        time: "10 إلى 20 يوماً بعد تقديم دراسة الجدوى والفواتير الشكلية",
+        docs: [
+          "بطاقة الفلاح سارية المفعول",
+          "دراسة الجدوى الاقتصادية والمالية للمشروع (مستخرجة من حاسبة الأمان)",
+          "فاتورة شكلية (Facture Proforma) للعتاد أو المدخلات في صيغة المرابحة",
+          "تحديد صيغة التمويل المطلوبة (سَلَم، مرابحة، إجارة، أو مشاركة)",
+          "وثيقة إثبات استغلال المستثمرة الفلاحية"
+        ]
+      }
+    };
+
+    function selectProcedure(key, btn) {
+      document.querySelectorAll('.proc-btn').forEach(b => {
+        b.classList.remove('tab-active');
+        b.classList.add('bg-gray-50', 'text-gray-700');
+      });
+      btn.classList.add('tab-active');
+      btn.classList.remove('bg-gray-50', 'text-gray-700');
+
+      const data = proceduresData[key];
+      document.getElementById('proc-office').textContent = data.office;
+      document.getElementById('proc-fees').textContent = data.fees;
+      document.getElementById('proc-time').textContent = data.time;
+
+      const list = document.getElementById('doc-checklist');
+      list.innerHTML = '';
+      data.docs.forEach((doc, idx) => {
+        const item = document.createElement('label');
+        item.className = "flex items-center gap-3 bg-white p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:border-amane-green transition";
+        item.innerHTML = `
+          <input type="checkbox" onchange="updateDocProgress(${data.docs.length})" class="doc-check w-5 h-5 accent-amane-green rounded" />
+          <span class="text-sm font-semibold text-gray-800">${doc}</span>
+        `;
+        list.appendChild(item);
+      });
+      updateDocProgress(data.docs.length);
+    }
+
+    function updateDocProgress(total) {
+      const checked = document.querySelectorAll('.doc-check:checked').length;
+      document.getElementById('doc-progress-text').textContent = `${checked} / ${total} جاهزة`;
+      const banner = document.getElementById('ready-banner');
+      if (checked === total && total > 0) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // 2. حاسبة الجدوى والتكاليف الفلاحية
+    const activityRates = {
+      citrus: { unit: "هكتار", capexPerUnit: 450000, opexPerUnit: 160000, savingRate: 0.35, mode: "المرابحة للتجهيز والسقي + بيع السَّلَم للمحصول" },
+      poultry: { unit: "مجموعة (100 طير)", capexPerUnit: 180000, opexPerUnit: 95000, savingRate: 0.45, mode: "بيع السَّلَم لتمويل دورة التربية + مرابحة لأحواض الأزولا" },
+      sheep: { unit: "رأس غنم", capexPerUnit: 55000, opexPerUnit: 22000, savingRate: 0.40, mode: "المشاركة في التسمين أو المرابحة للأعلاف العضوية" },
+      greenhouse: { unit: "بيت بلاستيكي", capexPerUnit: 320000, opexPerUnit: 110000, savingRate: 0.32, mode: "الإجارة المنتهية بالتمليك للبيوت المحمية" }
+    };
+
+    function updateCalculator() {
+      const act = document.getElementById('calc-activity').value;
+      const qty = parseInt(document.getElementById('calc-qty').value);
+      const isOrganic = document.getElementById('calc-organic').checked;
+      const rate = activityRates[act];
+
+      document.getElementById('calc-unit-label').textContent = `2. حجم المشروع (${rate.unit}):`;
+      document.getElementById('calc-qty-display').textContent = `${qty} ${rate.unit}`;
+
+      const capex = qty * rate.capexPerUnit;
+      let opex = qty * rate.opexPerUnit;
+      let saving = 0;
+
+      if (isOrganic) {
+        saving = Math.round(opex * rate.savingRate);
+        opex = opex - saving;
+        document.getElementById('res-saving-note').textContent = `توفير ${Math.round(rate.savingRate * 100)}% من مصاريف الأسمدة والأعلاف`;
+      } else {
+        document.getElementById('res-saving-note').textContent = "فعّل الخيار العضوي لحساب قيمة التوفير";
+      }
+
+      document.getElementById('res-capex').textContent = capex.toLocaleString('ar-DZ') + " دج";
+      document.getElementById('res-opex').textContent = opex.toLocaleString('ar-DZ') + " دج";
+      document.getElementById('res-saving').textContent = (isOrganic ? "+" : "") + saving.toLocaleString('ar-DZ') + " دج";
+      document.getElementById('res-finance-mode').textContent = rate.mode;
+    }
+
+    // 3. حاسبة توفير الأزولا
+    function calcAzolla() {
+      const heads = parseInt(document.getElementById('azolla-heads').value) || 0;
+      const monthlySaving = heads * 240; // تقدير 240 دج توفير شهري لكل طير/رأس
+      document.getElementById('azolla-saving').textContent = monthlySaving.toLocaleString('ar-DZ') + " دج / شهر";
+    }
+
+    // 4. النوافذ التفاعلية (Modals)
+    function openPortalModal(role) {
+      resetModal();
+      document.getElementById('modal-title').textContent = `تسجيل الدخول — ${role}`;
+      document.getElementById('modal-subtitle').textContent = "أدخل بياناتك لمعاينة لوحة التحكم والخدمات المخصصة لصفتك";
+      document.getElementById('action-modal').classList.remove('hidden');
+    }
+
+    function openFinanceModal(mode) {
+      resetModal();
+      document.getElementById('modal-title').textContent = `طلب تمويل: ${mode}`;
+      document.getElementById('modal-subtitle').textContent = "سيتم ربط ملفك مع المؤسسات المالية الإسلامية الشريكة";
+      document.getElementById('action-modal').classList.remove('hidden');
+    }
+
+    function openContractModal(contractTitle) {
+      resetModal();
+      document.getElementById('modal-title').textContent = contractTitle;
+      document.getElementById('modal-subtitle').textContent = "ربط مباشر بين الفلاحين والمؤسسات الإنتاجية والتحويلية";
+      document.getElementById('action-modal').classList.remove('hidden');
+    }
+
+    function requestFeasibilityStudy() {
+      resetModal();
+      document.getElementById('modal-title').textContent = "اعتماد دراسة الجدوى الأولية";
+      document.getElementById('modal-subtitle').textContent = "إرسال نتائج الحاسبة لإعداد ملف التمويل الإسلامي";
+      document.getElementById('action-modal').classList.remove('hidden');
+    }
+
+    function resetModal() {
+      const modal = document.getElementById('action-modal');
+      modal.querySelector('form').classList.remove('hidden');
+      document.getElementById('modal-success').classList.add('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('action-modal').classList.add('hidden');
+    }
+
+    function submitDemoForm(e) {
+      e.preventDefault();
+      const form = e.target;
+      form.classList.add('hidden');
+      const randomNum = Math.floor(100 + Math.random() * 900);
+      document.getElementById('tracking-code').textContent = `AMN-2026-${randomNum}`;
+      document.getElementById('modal-success').classList.remove('hidden');
+    }
+
+    // التهيئة الأولية عند فتح الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      const firstBtn = document.querySelector('.proc-btn');
+      selectProcedure('farmer_card', firstBtn);
+      updateCalculator();
+    });
+  </script>
+</body>
+</html>
